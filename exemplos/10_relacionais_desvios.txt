@@ -1,0 +1,32 @@
+programa desvios
+    // T5: operadores relacionais, se (simples) e se/senao (composto)
+    int a, b, maior;
+    bool igual, ok;
+
+    leia(a, b);
+
+    // relacional usado como valor (0 ou 1)
+    igual = a == b;
+    ok = a > 0 && b > 0;
+    escreva(igual, ok);
+
+    // desvio simples
+    se (a != b) entao
+        escreva(1);
+    fim
+
+    // desvio composto
+    se (a >= b) entao
+        maior = a;
+    senao
+        maior = b;
+    fim
+    escreva(maior);
+
+    // condicao composta e negacao
+    se (!(a < 0) && (b <= 10 || igual)) entao
+        escreva(2);
+    senao
+        escreva(3);
+    fim
+fim

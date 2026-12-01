@@ -1,0 +1,19 @@
+programa escopos
+    int global1 = 1;
+
+    funcao void f()
+        int local = 2;
+        escreva(global1, local);
+    fim
+
+    f();
+    escreva(local);
+
+    se (global1 > 0) entao
+        int dentro = 3;
+        escreva(dentro);
+    fim
+    escreva(dentro);
+
+    escreva(naoExiste);
+fim

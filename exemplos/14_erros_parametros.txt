@@ -1,0 +1,28 @@
+programa erros
+    // T6: mensagens de erro de chamadas (deve gerar ERROS)
+    int a;
+    string s;
+    int v[3];
+
+    funcao int teste(int x, int y)
+        retorne x + y;
+    fim
+
+    funcao void proc(int vet[])
+        escreva(vet[0]);
+    fim
+
+    funcao int semRetorno(int x)
+        a = x;
+    fim
+
+    a = teste(1);                // quantidade menor
+    a = teste(1, 2, 3);          // quantidade maior
+    a = coisa(1);                // rotina inexistente
+    a = teste(s, 2);             // tipo errado (1o parametro)
+    proc(a);                     // escalar onde se espera vetor
+    a = teste(v, 1);             // vetor onde se espera escalar
+    a = proc(v);                 // procedimento usado em expressao
+    a(1);                        // variavel chamada como rotina
+    a = semRetorno(2);
+fim

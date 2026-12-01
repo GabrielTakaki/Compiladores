@@ -1,0 +1,27 @@
+programa exemplo
+    int a, b, v[10];
+    float media = 0.0;
+    string nome;
+
+    funcao int soma(int x, int y)
+        int r;
+        r = x + y;
+        retorne r;
+    fim
+
+    funcao void mostra(int vet[], int n)
+        para (int i = 0; i < n; i = i + 1)
+            escreva(vet[i]);
+        fim
+    fim
+
+    leia(a, b);
+    v[0] = soma(a, b);
+    media = v[0] / 2;
+    mostra(v, 10);
+    se (media > 5.0) entao
+        escreva("aprovado ", nome);
+    senao
+        escreva("reprovado");
+    fim
+fim

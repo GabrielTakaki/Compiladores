@@ -1,0 +1,23 @@
+programa tipos
+    int i = 2;
+    float f = 1.5;
+    string s = "oi";
+    bool b = verdadeiro;
+    char c = 'x';
+
+    f = i + f;
+    s = s + "!";
+    i = i + c;
+
+    s = s * 2;
+    i = s - 1;
+    b = i && b;
+
+    i = s;
+    b = 10;
+    i = f;
+
+    se (i) entao
+        escreva(i);
+    fim
+fim

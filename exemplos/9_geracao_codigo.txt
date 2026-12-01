@@ -1,0 +1,28 @@
+programa geracao
+    // declaracoes de variaveis e vetores (.data)
+    int a, b, c, i;
+    int v[5];
+    int x = 10;
+
+    // entrada (variaveis e vetores)
+    leia(a, b);
+    i = 2;
+    leia(v[i]);
+
+    // atribuicoes para variaveis e vetores
+    v[0] = a;
+    v[1] = 0x0F;
+    v[i + 1] = v[0] + v[1];
+
+    // aritmeticas e bit a bit
+    c = a + b - 3;
+    c = c + (v[i] - v[0]);
+    c = (a & 0b1100) | (b ^ x);
+    c = ~a + -b;
+    c = (a << 2) >> 1;
+    x = x - v[i + 1];
+
+    // saida (inteiros, variaveis e vetores)
+    escreva(42, c, x);
+    escreva(v[i], v[i + 1]);
+fim

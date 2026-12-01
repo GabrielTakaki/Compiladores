@@ -1,0 +1,88 @@
+/* ==========================================================
+   SINTAXE DA LINGUAGEM - todos os comandos
+   Comentario de varias linhas: assim
+   ========================================================== */
+
+// Comentario de uma linha: assim
+
+// ---------- PROGRAMA: comeca com "programa nome" e termina com "fim"
+programa sintaxe
+
+    // ---------- TIPOS: int, float, char, string, bool
+    // ---------- DECLARACAO: tipo nome; (varios nomes separados por virgula)
+    int a, b, c;
+    float media = 0.0;
+    char letra = 'A';
+    string nome = "Ana";
+    bool ok = verdadeiro;
+
+    // ---------- VETOR: tipo nome[tamanho];
+    int notas[5];
+
+    // ---------- LITERAIS: decimal, hexadecimal, binario, real, char, string, bool
+    int hexa = 0x1F, bin = 0b1010;
+    float real = 3.14;
+
+    // ---------- FUNCAO: funcao tipo nome(parametros) ... fim
+    funcao int soma(int x, int y)
+        retorne x + y;
+    fim
+
+    // ---------- PROCEDIMENTO: funcao void (sem retorno de valor)
+    // ---------- PARAMETRO VETOR: tipo nome[]
+    funcao void mostra(int v[], int tam)
+        para (int i = 0; i < tam; i = i + 1)
+            escreva(v[i]);
+        fim
+        retorne;
+    fim
+
+    // ---------- ENTRADA: leia(variaveis ou vetores)
+    leia(a, b, notas[0]);
+
+    // ---------- ATRIBUICAO: nome = expressao;
+    c = a + b * 2;
+    notas[1] = soma(a, b);
+    media = (notas[0] + notas[1]) / 2.0;
+
+    // ---------- CHAMADA DE PROCEDIMENTO: nome(argumentos);
+    mostra(notas, 5);
+
+    // ---------- OPERADORES
+    // aritmeticos: + - * / %
+    c = (a + b - c) * 2 / 1 % 3;
+    // relacionais: > < >= <= == !=   logicos: && || !
+    ok = (a > b) && (b <= c) || !(a == c) && (a != b);
+    // bit a bit: & | ^ ~ << >>
+    c = (a & b) | (a ^ b) | ~c | (a << 1) | (b >> 1);
+
+    // ---------- SE simples: se (condicao) entao ... fim
+    se (ok) entao
+        escreva("ok");
+    fim
+
+    // ---------- SE composto: se (condicao) entao ... senao ... fim
+    se (media >= 7.0) entao
+        escreva("aprovado ", nome);
+    senao
+        escreva("reprovado");
+    fim
+
+    // ---------- ENQUANTO (pre-testado): enquanto (condicao) ... fim
+    enquanto (a < 10)
+        a = a + 1;
+    fim
+
+    // ---------- PARA (com variavel de controle): para (inicio; condicao; passo) ... fim
+    para (b = 0; b < 3; b = b + 1)
+        escreva(b);
+    fim
+
+    // ---------- REPITA (pos-testado): repita ... fim enquanto (condicao);
+    repita
+        c = c - 1;
+    fim enquanto (c > 0);
+
+    // ---------- SAIDA: escreva(literais, variaveis, vetores, expressoes)
+    escreva("Resultado: ", c, letra, notas[2], hexa + bin, real);
+fim

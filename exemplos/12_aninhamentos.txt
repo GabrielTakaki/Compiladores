@@ -1,0 +1,33 @@
+programa aninhamento
+    // T5: laco dentro de laco, desvio dentro de laco, laco dentro de desvio
+    int i, j, pares, total;
+
+    pares = 0;
+    total = 0;
+    para (i = 1; i <= 3; i = i + 1)
+        para (int k = 1; k <= 3; k = k + 1)
+            se (((i + k) & 1) == 0) entao
+                pares = pares + 1;
+            senao
+                se (i == k + 1) entao
+                    escreva(i);
+                fim
+            fim
+        fim
+        j = 0;
+        enquanto (j < i)
+            repita
+                total = total + 1;
+                j = j + 1;
+            fim enquanto (j < 0);
+        fim
+    fim
+    escreva(pares, total);
+
+    se (total > 5) entao
+        enquanto (total > 0)
+            total = total - 2;
+        fim
+    fim
+    escreva(total);
+fim

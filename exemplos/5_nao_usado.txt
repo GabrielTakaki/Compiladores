@@ -1,0 +1,16 @@
+programa naousado
+    int usada = 1;
+    int naoUsada;
+    int soAtribuida;
+    int vet[5];
+
+    funcao int dobro(int n, int extra)
+        retorne n * 2;
+    fim
+
+    funcao void nuncaChamada()
+    fim
+
+    soAtribuida = dobro(usada, 0);
+    vet[0] = 1;
+fim

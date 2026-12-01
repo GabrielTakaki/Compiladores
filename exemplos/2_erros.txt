@@ -1,0 +1,40 @@
+programa erros
+    int x, x;
+    float f;
+    string s, t;
+    bool ok;
+    int vet[5];
+
+    funcao int dobro(int n)
+        retorne n * 2;
+    fim
+
+    funcao void nada()
+        retorne;
+    fim
+
+    y = 10;
+    s = "abc";
+    t = s * 2;
+    x = s;
+    x = f;
+    ok = x > 3 && s;
+    vet = 3;
+    x[1] = 2;
+    vet["a"] = 1;
+    x = dobro(1, 2);
+    x = dobro(s);
+    x = nada();
+    nao_existe(3);
+    se (x + 1) entao
+        int interno = 5;
+    fim
+    escreva(interno);
+    enquanto (ok)
+        int k = 0;
+        repita
+            k = k + 1;
+        fim enquanto (k < 10);
+    fim
+    escreva(k);
+fim

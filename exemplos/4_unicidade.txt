@@ -1,0 +1,17 @@
+programa unicidade
+    int x = 1;
+    float x;
+
+    funcao int soma(int a, int a)
+        int x = 2;
+        retorne x;
+    fim
+
+    funcao void soma()
+    fim
+
+    se (x > 0) entao
+        int x = 3;
+        escreva(x);
+    fim
+fim

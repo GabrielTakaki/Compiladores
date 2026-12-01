@@ -1,0 +1,31 @@
+programa lacos
+    // T5: enquanto (pre-testado), repita (pos-testado) e para (variavel de controle)
+    int i, n, soma;
+    int v[5];
+
+    leia(n);
+
+    // enquanto: soma de 1 ate n
+    soma = 0;
+    i = 1;
+    enquanto (i <= n)
+        soma = soma + i;
+        i = i + 1;
+    fim
+    escreva(soma);
+
+    // repita: contagem regressiva (executa pelo menos uma vez)
+    i = n;
+    repita
+        escreva(i);
+        i = i - 1;
+    fim enquanto (i > 0);
+
+    // para: preenche e mostra um vetor
+    para (int j = 0; j < 5; j = j + 1)
+        v[j] = j + j;
+    fim
+    para (i = 4; i >= 0; i = i - 1)
+        escreva(v[i]);
+    fim
+fim

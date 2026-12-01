@@ -1,0 +1,18 @@
+programa lixo
+    int a;
+    int b = 5;
+    int c;
+    int lida;
+    int total;
+
+    funcao int dobro(int n)
+        retorne n * 2;
+    fim
+
+    total = a + b;
+    c = 10;
+    total = c + total;
+    leia(lida);
+    total = dobro(lida);
+    escreva(total);
+fim

@@ -1,0 +1,317 @@
+#Options
+GenerateScanner = true
+GenerateParser = true
+Language = Java
+ScannerName = Lexico
+ParserName = Sintatico
+SemanticName = Semantico
+ScannerCaseSensitive = true
+ScannerTable = Compact
+Input = String
+Parser = LL
+#RegularDefinitions
+
+#Tokens
+// ============================================================
+//  T3 - Analise Semantica - Especificacao Lexica (tokens)
+// ============================================================
+
+// identificadores (ID deve vir ANTES das palavras reservadas)
+ID : [a-zA-Z_][a-zA-Z0-9_]*
+
+// palavras reservadas (casos especiais de ID)
+PROGRAMA = ID : "programa"
+FUNCAO = ID : "funcao"
+RETORNE = ID : "retorne"
+SE = ID : "se"
+ENTAO = ID : "entao"
+SENAO = ID : "senao"
+ENQUANTO = ID : "enquanto"
+PARA = ID : "para"
+REPITA = ID : "repita"
+END = ID : "fim"
+LEIA = ID : "leia"
+ESCREVA = ID : "escreva"
+INT = ID : "int"
+FLOAT = ID : "float"
+CHAR = ID : "char"
+STRING = ID : "string"
+BOOL = ID : "bool"
+VOID = ID : "void"
+VERDADEIRO = ID : "verdadeiro"
+FALSO = ID : "falso"
+
+// literais
+HEXA : 0[xX][0-9a-fA-F]+
+BINARIO : 0[bB][01]+
+REAL : [0-9]+"."[0-9]+([eE][\+\-]?[0-9]+)?
+INTEIRO : [0-9]+
+CARACTERE : '([^'\\]|\\.)'
+LITERAL_STRING : \"([^\"\\]|\\.)*\"
+
+// operadores relacionais
+MAIOR_IGUAL : ">="
+MENOR_IGUAL : "<="
+IGUAL : "=="
+DIFERENTE : "!="
+MAIOR : ">"
+MENOR : "<"
+
+// operadores logicos
+E : "&&"
+OU : "||"
+NAO : "!"
+
+// operadores bit a bit
+OPERADOR_E : "&"
+OPERADOR_OU : "|"
+OPERADOR_NAO : "~"
+OPERADOR_XOU : "^"
+DESLOC_ESQ : "<<"
+DESLOC_DIR : ">>"
+
+// operadores aritmeticos
+MAIS : "+"
+MENOS : "-"
+MULT : "*"
+DIV : "/"
+MOD : "%"
+
+// atribuicao
+ATRIB : "="
+
+// delimitadores e pontuadores
+PONTO_VIRGULA : ";"
+DOIS_PONTOS : ":"
+VIRGULA : ","
+PONTO : "."
+ABRE_PAREN : "("
+FECHA_PAREN : ")"
+ABRE_COLCHETE : "["
+FECHA_COLCHETE : "]"
+ABRE_CHAVE : "{"
+FECHA_CHAVE : "}"
+
+// ignorados pelo sintatico: espacos em branco e comentarios
+: [\s\n\t\r]*
+: \47\47[^\n\r]*
+:! "/*"([^\*]|"*"+[^/\*])*"*"+"/"
+#NonTerminals
+<programa>
+<corpo>
+<declaracao>
+<tipo>
+<lista_ids>
+<lista_ids_r>
+<id_decl>
+<id_decl_opc>
+<subrotina>
+<tipo_retorno>
+<parametros>
+<parametros_r>
+<parametro>
+<parametro_opc>
+<comandos>
+<comando>
+<comando_id>
+<comando_id_r>
+<indice_opc>
+<se>
+<senao_opc>
+<enquanto>
+<para>
+<inicializacao>
+<atribuicao>
+<repita>
+<leia>
+<lista_variaveis>
+<lista_variaveis_r>
+<variavel>
+<escreva>
+<lista_expressoes>
+<lista_expressoes_r>
+<retorno>
+<expressao_opc>
+<argumentos>
+<lista_args>
+<lista_args_r>
+<expressao>
+<expressao_r>
+<exp_e>
+<exp_e_r>
+<exp_bit_ou>
+<exp_bit_ou_r>
+<exp_bit_xou>
+<exp_bit_xou_r>
+<exp_bit_e>
+<exp_bit_e_r>
+<exp_igualdade>
+<exp_igualdade_r>
+<op_igualdade>
+<exp_relacional>
+<exp_relacional_r>
+<op_relacional>
+<exp_desloc>
+<exp_desloc_r>
+<op_desloc>
+<exp_aditiva>
+<exp_aditiva_r>
+<op_aditivo>
+<exp_mult>
+<exp_mult_r>
+<op_mult>
+<exp_unaria>
+<op_unario>
+<fator>
+<fator_id>
+<literal>
+#Grammar
+// ============================================================
+//  T6 - Gramatica LL(1) com acoes semanticas
+//  #0/#99 programa | #1-#5 declaracoes | #10-#16 sub-rotinas
+//  #20-#22 operadores | #30-#35,#41,#44,#51 uso de ids e chamadas
+//  #60-#74 desvios, lacos e escopos de blocos | #70 escreva | #80-#84 literais
+// ============================================================
+
+// ---------- Programa ----------
+<programa> ::= PROGRAMA ID #0 <corpo> END #99 ;
+
+<corpo> ::= <subrotina> <corpo> | <comando> <corpo> | î ;
+
+// ---------- Declaracao de variaveis e vetores (multiplos ids) ----------
+<declaracao> ::= <tipo> <lista_ids> PONTO_VIRGULA ;
+
+<tipo> ::= INT #1 | FLOAT #1 | CHAR #1 | STRING #1 | BOOL #1 ;
+
+<lista_ids> ::= <id_decl> <lista_ids_r> ;
+<lista_ids_r> ::= VIRGULA <id_decl> <lista_ids_r> | î ;
+
+<id_decl> ::= ID #2 <id_decl_opc> ;
+<id_decl_opc> ::= ABRE_COLCHETE INTEIRO #3 FECHA_COLCHETE | ATRIB <expressao> #4 | î ;
+
+// ---------- Sub-rotinas (procedimentos e funcoes) ----------
+<subrotina> ::= FUNCAO <tipo_retorno> ID #10 ABRE_PAREN <parametros> FECHA_PAREN <comandos> END #12 ;
+
+<tipo_retorno> ::= <tipo> | VOID #5 ;
+
+<parametros> ::= <parametro> <parametros_r> | î ;
+<parametros_r> ::= VIRGULA <parametro> <parametros_r> | î ;
+
+<parametro> ::= <tipo> ID #13 <parametro_opc> ;
+<parametro_opc> ::= ABRE_COLCHETE FECHA_COLCHETE #14 | î ;
+
+// ---------- Comandos ----------
+<comandos> ::= <comando> <comandos> | î ;
+
+<comando> ::= <declaracao>
+            | <comando_id>
+            | <se>
+            | <enquanto>
+            | <para>
+            | <repita>
+            | <leia>
+            | <escreva>
+            | <retorno> ;
+
+// atribuicao (variavel ou vetor) OU chamada de sub-rotina como comando
+<comando_id> ::= ID #30 <comando_id_r> ;
+<comando_id_r> ::= <indice_opc> ATRIB <expressao> #41 PONTO_VIRGULA
+                 | ABRE_PAREN #32 <argumentos> FECHA_PAREN #43 PONTO_VIRGULA ;
+
+<indice_opc> ::= ABRE_COLCHETE <expressao> #44 FECHA_COLCHETE | î ;
+
+// ---------- Desvio condicional (simples e composto) ----------
+<se> ::= SE #67 ABRE_PAREN <expressao> #60 FECHA_PAREN ENTAO #61 <comandos> <senao_opc> END #62 ;
+<senao_opc> ::= SENAO #63 <comandos> | î ;
+
+// ---------- Lacos de repeticao ----------
+// pre-testado
+<enquanto> ::= ENQUANTO #68 ABRE_PAREN <expressao> #60 FECHA_PAREN #64 <comandos> END #62 ;
+
+// pre-testado com variavel de controle (inicializacao ; condicao ; pos-operacao)
+<para> ::= PARA #65 ABRE_PAREN <inicializacao> PONTO_VIRGULA #69 <expressao> #60 PONTO_VIRGULA #71 <atribuicao> #72 FECHA_PAREN <comandos> END #62 ;
+<inicializacao> ::= <atribuicao> | <tipo> ID #2 ATRIB <expressao> #4 ;
+<atribuicao> ::= ID #30 <indice_opc> ATRIB <expressao> #41 ;
+
+// pos-testado: repita ... fim enquanto (condicao);
+<repita> ::= REPITA #66 <comandos> END #73 ENQUANTO ABRE_PAREN <expressao> #74 FECHA_PAREN PONTO_VIRGULA ;
+
+// ---------- Entrada e saida ----------
+<leia> ::= LEIA ABRE_PAREN <lista_variaveis> FECHA_PAREN PONTO_VIRGULA ;
+<lista_variaveis> ::= <variavel> <lista_variaveis_r> ;
+<lista_variaveis_r> ::= VIRGULA <variavel> <lista_variaveis_r> | î ;
+<variavel> ::= ID #30 <indice_opc> #51 ;
+
+<escreva> ::= ESCREVA ABRE_PAREN <lista_expressoes> FECHA_PAREN PONTO_VIRGULA ;
+<lista_expressoes> ::= <expressao> #70 <lista_expressoes_r> ;
+<lista_expressoes_r> ::= VIRGULA <expressao> #70 <lista_expressoes_r> | î ;
+
+// ---------- Retorno ----------
+<retorno> ::= RETORNE <expressao_opc> PONTO_VIRGULA ;
+<expressao_opc> ::= <expressao> #15 | î #16 ;
+
+// ---------- Argumentos de chamada (variaveis, vetores, literais, expressoes) ----------
+<argumentos> ::= <lista_args> | î ;
+<lista_args> ::= <expressao> #35 <lista_args_r> ;
+<lista_args_r> ::= VIRGULA <expressao> #35 <lista_args_r> | î ;
+
+// ---------- Expressoes (precedencia crescente, estilo C) ----------
+// #20 empilha o operador, #21 verifica os tipos da operacao binaria
+// 1. ou logico
+<expressao> ::= <exp_e> <expressao_r> ;
+<expressao_r> ::= OU #20 <exp_e> #21 <expressao_r> | î ;
+
+// 2. e logico
+<exp_e> ::= <exp_bit_ou> <exp_e_r> ;
+<exp_e_r> ::= E #20 <exp_bit_ou> #21 <exp_e_r> | î ;
+
+// 3. ou bit a bit
+<exp_bit_ou> ::= <exp_bit_xou> <exp_bit_ou_r> ;
+<exp_bit_ou_r> ::= OPERADOR_OU #20 <exp_bit_xou> #21 <exp_bit_ou_r> | î ;
+
+// 4. ou-exclusivo bit a bit
+<exp_bit_xou> ::= <exp_bit_e> <exp_bit_xou_r> ;
+<exp_bit_xou_r> ::= OPERADOR_XOU #20 <exp_bit_e> #21 <exp_bit_xou_r> | î ;
+
+// 5. e bit a bit
+<exp_bit_e> ::= <exp_igualdade> <exp_bit_e_r> ;
+<exp_bit_e_r> ::= OPERADOR_E #20 <exp_igualdade> #21 <exp_bit_e_r> | î ;
+
+// 6. igualdade
+<exp_igualdade> ::= <exp_relacional> <exp_igualdade_r> ;
+<exp_igualdade_r> ::= <op_igualdade> <exp_relacional> #21 <exp_igualdade_r> | î ;
+<op_igualdade> ::= IGUAL #20 | DIFERENTE #20 ;
+
+// 7. relacional
+<exp_relacional> ::= <exp_desloc> <exp_relacional_r> ;
+<exp_relacional_r> ::= <op_relacional> <exp_desloc> #21 <exp_relacional_r> | î ;
+<op_relacional> ::= MENOR #20 | MAIOR #20 | MENOR_IGUAL #20 | MAIOR_IGUAL #20 ;
+
+// 8. deslocamento de bits
+<exp_desloc> ::= <exp_aditiva> <exp_desloc_r> ;
+<exp_desloc_r> ::= <op_desloc> <exp_aditiva> #21 <exp_desloc_r> | î ;
+<op_desloc> ::= DESLOC_ESQ #20 | DESLOC_DIR #20 ;
+
+// 9. soma e subtracao
+<exp_aditiva> ::= <exp_mult> <exp_aditiva_r> ;
+<exp_aditiva_r> ::= <op_aditivo> <exp_mult> #21 <exp_aditiva_r> | î ;
+<op_aditivo> ::= MAIS #20 | MENOS #20 ;
+
+// 10. multiplicacao, divisao e resto
+<exp_mult> ::= <exp_unaria> <exp_mult_r> ;
+<exp_mult_r> ::= <op_mult> <exp_unaria> #21 <exp_mult_r> | î ;
+<op_mult> ::= MULT #20 | DIV #20 | MOD #20 ;
+
+// 11. operadores unarios (prefixos)
+<exp_unaria> ::= <op_unario> <exp_unaria> #22 | <fator> ;
+<op_unario> ::= NAO #20 | OPERADOR_NAO #20 | MENOS #20 | MAIS #20 ;
+
+// 12. fator: literal, (expressao), variavel, vetor ou chamada de sub-rotina
+<fator> ::= <literal>
+          | ABRE_PAREN <expressao> FECHA_PAREN
+          | ID #30 <fator_id> ;
+<fator_id> ::= ABRE_COLCHETE <expressao> FECHA_COLCHETE #31
+             | ABRE_PAREN #32 <argumentos> FECHA_PAREN #33
+             | î #34 ;
+
+<literal> ::= INTEIRO #80 | HEXA #80 | BINARIO #80 | REAL #81 | CARACTERE #82 | LITERAL_STRING #83 | VERDADEIRO #84 | FALSO #84 ;

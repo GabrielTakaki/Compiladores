@@ -1,0 +1,47 @@
+programa subrotinas
+    // T6: chamadas, passagem por copia (variaveis, vetores e literais) e retorno
+    int a, b, r;
+    int v[4];
+
+    funcao int soma(int x, int y)
+        retorne x + y;
+    fim
+
+    funcao int maior(int x, int y)
+        se (x > y) entao
+            retorne x;
+        fim
+        retorne y;
+    fim
+
+    funcao int somaVetor(int vet[], int n)
+        int total = 0;
+        para (int i = 0; i < n; i = i + 1)
+            total = total + vet[i];
+        fim
+        retorne total;
+    fim
+
+    funcao void mostra(int x)
+        escreva(x);
+    fim
+
+    funcao bool positivo(int x)
+        retorne x > 0;
+    fim
+
+    leia(a, b);
+    r = soma(a, b);                       // retorno em atribuicao
+    mostra(r);                            // procedimento como comando
+    r = (a + b) + soma(1, soma(2, 3));    // chamadas aninhadas em expressao
+    escreva(r);
+    escreva(maior(a, b), maior(b, a));
+
+    v[0] = 1; v[1] = 2; v[2] = 3; v[3] = 4;
+    escreva(somaVetor(v, 4));             // vetor por copia
+    se (positivo(a - b)) entao            // funcao bool em condicao
+        mostra(1);
+    senao
+        mostra(0);
+    fim
+fim

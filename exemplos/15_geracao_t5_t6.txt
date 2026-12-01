@@ -1,0 +1,85 @@
+programa geracao2
+    int a, b, i, maior, soma;
+    int v[5];
+    bool igual;
+
+    // ---------- T6: sub-rotinas (parametros por copia e retorno) ----------
+    funcao int dobro(int x)
+        retorne x + x;
+    fim
+
+    funcao int maximo(int x, int y)
+        se (x > y) entao
+            retorne x;
+        fim
+        retorne y;
+    fim
+
+    funcao int somaVetor(int vet[], int n)
+        int total = 0;
+        para (int k = 0; k < n; k = k + 1)
+            total = total + vet[k];
+        fim
+        retorne total;
+    fim
+
+    funcao bool par(int x)
+        retorne (x & 1) == 0;
+    fim
+
+    funcao void mostra(int x)
+        escreva(x);
+    fim
+
+    leia(a, b);
+
+    // ---------- T5: operadores relacionais ----------
+    igual = a == b;
+    escreva(igual);
+
+    // desvio simples (sem senao)
+    se (a != b) entao
+        escreva(1);
+    fim
+
+    // desvio composto (com senao)
+    se (a >= b) entao
+        maior = a;
+    senao
+        maior = b;
+    fim
+    escreva(maior);
+
+    // enquanto (teste no inicio)
+    i = 0;
+    enquanto (i < 5)
+        v[i] = i + i;
+        i = i + 1;
+    fim
+
+    // repita (teste no fim)
+    i = 3;
+    repita
+        escreva(i);
+        i = i - 1;
+    fim enquanto (i > 0);
+
+    // para (variavel de controle)
+    soma = 0;
+    para (int j = 0; j < 5; j = j + 1)
+        soma = soma + v[j];
+    fim
+    escreva(soma);
+
+    // aninhamento: desvio dentro de laco, laco dentro de laco
+    para (i = 0; i < 5; i = i + 1)
+        se (par(i) && i > 0) entao
+            mostra(v[i]);
+        fim
+    fim
+
+    // ---------- T6: chamadas em expressoes e atribuicoes ----------
+    escreva(dobro(a), maximo(a, b));
+    soma = somaVetor(v, 5) + dobro(maximo(a, b));
+    escreva(soma);
+fim
